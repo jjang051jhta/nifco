@@ -3,11 +3,16 @@
 
 body {
   font-family: "Pretendard", sans-serif;
+  overflow-x: hidden;
 }
 // header > btn-all > span
 .header {
   height: 100px;
   overflow: hidden;
+  transition: all 0.5s ease;
+  &.active {
+    height: 400px;
+  }
   &:before {
     content: "";
     display: block;
@@ -17,10 +22,12 @@ body {
     width: 100%;
     height: 1px;
     background-color: #ccc;
+    z-index: 3;
   }
   .logo {
     position: absolute;
     left: 50px;
+    z-index: 2;
     a {
       display: block;
       padding: 20px 0;
@@ -86,11 +93,12 @@ body {
   //로고의 높이를 40px로 바꾸고
   //gnb가 로고를 가리지 않게
   .header {
+    z-index: 2;
     .logo {
       z-index: 2;
       a {
         display: block;
-        padding: 15px 0;
+        padding: 35px 0;
         img {
           height: 30px;
         }
@@ -98,13 +106,18 @@ body {
     }
     .gnb {
       position: absolute;
+      transition: all 0.5s ease;
       padding-top: 60px;
       display: block;
-      left: 0;
+      left: 100%;
       height: 100vh;
       width: 100%;
       background-color: #fff;
       justify-content: start;
+      padding-top: 100px;
+      &.active {
+        left: 0;
+      }
       .list {
         display: block;
         .depth01 {
@@ -135,7 +148,27 @@ body {
     height: 60px;
     background-color: #fff;
     border-bottom: 1px solid #f00;
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
+    overflow: visible;
+    position: relative;
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0px;
+      width: 100%;
+      height: 60px;
+      box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
+      z-index: 1;
+      pointer-events: none;
+    }
+    &:before {
+      top: 59px;
+    }
+    .logo {
+      a {
+        padding: 15px 0;
+      }
+    }
     .btn-all {
       display: block;
       width: 60px;
@@ -157,7 +190,6 @@ body {
       }
     }
   }
-  //1
 }
 //클래스는 1  id는 10  직접쓴건 100 점
 //header > btn-all
