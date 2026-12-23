@@ -46,26 +46,24 @@ body {
     display: none;
   }
 }
-.section01 {
-  max-width: 1920px;
-  padding: 100px;
-  margin: auto;
-  box-sizing: border-box;
-  .item-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    .item {
-      width: calc((100% - 60px) / 4);
-      aspect-ratio: 1 / 1;
-      background-color: #f00;
-    }
-  }
-}
+//1200보다 작아지면
 @media (max-width: 1200px) {
+  //로고의 높이를 40px로 바꾸고
+  //gnb가 로고를 가리지 않게
   .header {
+    .logo {
+      z-index: 2;
+      a {
+        display: block;
+        padding: 15px 0;
+        img {
+          height: 30px;
+        }
+      }
+    }
     .gnb {
       position: absolute;
+      padding-top: 60px;
       display: block;
       left: 0;
       height: 100vh;

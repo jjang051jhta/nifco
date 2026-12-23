@@ -55,8 +55,19 @@ body {
 }
 
 @media (max-width: 1200px) {
+  .header .logo {
+    z-index: 2;
+  }
+  .header .logo a {
+    display: block;
+    padding: 15px 0;
+  }
+  .header .logo a img {
+    height: 30px;
+  }
   .header .gnb {
     position: absolute;
+    padding-top: 60px;
     display: block;
     left: 0;
     height: 100vh;
