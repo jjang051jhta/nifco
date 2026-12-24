@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
     <link rel="stylesheet" href="../css/reset.css" />
     <style>
       .box {
@@ -35,7 +36,6 @@
       }
       .word span {
         display: inline-block;
-        transform: translateY(100px);
       }
     </style>
   </head>
@@ -43,11 +43,9 @@
     <div class="box red"><span>item01</span></div>
     <div class="box green"><span>item02</span></div>
     <div class="box blue"><span>item03</span></div>
-    <div class="word">
-      <span>W</span><span>o</span><span>W</span><span>i</span><span>n</span><span>g</span> <span>t</span><span>h</span><span>e</span> <span>w</span
-      ><span>o</span><span>r</span><span>l</span><span>d</span>
-    </div>
+    <div class="word">Wowing the world</div>
     <script>
+      gsap.registerPlugin(SplitText);
       //prettier-ignore
       gsap.to(".box", { x: 600, 
                         duration: 1, 
@@ -57,7 +55,9 @@
                         delay:1,
                         stagger:0.1
                       });
-      gsap.to(".word span", { y: 0, duration: 1, ease: "power3.out", stagger: 0.02 });
+      const word = SplitText.create(".word", { type: "chars", tag: "span" });
+      gsap.from(word.chars, { y: 100, ease: "power3.out", duration: 1, stagger: 0.05 });
+      //gsap.from(".word span", { y: 100, ease: "power3.out", duration: 1, stagger: 0.05 });
     </script>
   </body>
 </html>

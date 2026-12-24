@@ -100,12 +100,17 @@ body {
   bottom: 150px;
   z-index: 2;
 }
+.main-visual .slogan span {
+  display: inline-block;
+}
 .main-visual .slogan .main-copy {
   font-size: clamp(32px, 10vw, 92px);
   font-weight: 700;
+  overflow: hidden;
 }
 .main-visual .slogan .sub-copy {
   font-size: clamp(18px, 3vw, 28px);
+  overflow: hidden;
 }
 
 @media (max-width: 1200px) {
