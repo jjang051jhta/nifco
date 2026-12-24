@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="../css/reset.css" />
+    <style>
+      .box {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .red {
+        background-color: #eb1313;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box red"><span>item01</span></div>
+    <script>
+      gsap.to(".box", { x: 800, duration: 1 });
+    </script>
+  </body>
+</html>
