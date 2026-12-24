@@ -20,12 +20,44 @@
       .red {
         background-color: #eb1313;
       }
+      .green {
+        background-color: #75d803;
+      }
+      .blue {
+        background-color: #0292f1;
+      }
+      .word {
+        margin-top: 100px;
+        font-size: 48px;
+        overflow: hidden;
+        background-color: #f00;
+        color: #fff;
+      }
+      .word span {
+        display: inline-block;
+        transform: translateY(100px);
+      }
     </style>
   </head>
   <body>
     <div class="box red"><span>item01</span></div>
+    <div class="box green"><span>item02</span></div>
+    <div class="box blue"><span>item03</span></div>
+    <div class="word">
+      <span>W</span><span>o</span><span>W</span><span>i</span><span>n</span><span>g</span> <span>t</span><span>h</span><span>e</span> <span>w</span
+      ><span>o</span><span>r</span><span>l</span><span>d</span>
+    </div>
     <script>
-      gsap.to(".box", { x: 800, duration: 1 });
+      //prettier-ignore
+      gsap.to(".box", { x: 600, 
+                        duration: 1, 
+//                        color: "#000000", 
+//                        backgroundColor: "#ffcc33", 
+                        ease: "power4.out" ,
+                        delay:1,
+                        stagger:0.1
+                      });
+      gsap.to(".word span", { y: 0, duration: 1, ease: "power3.out", stagger: 0.02 });
     </script>
   </body>
 </html>
