@@ -116,6 +116,7 @@
       gsap.registerPlugin(SplitText);
       SplitText.create(".slogan .main-copy", { type: "chars", tag: "span" });
       SplitText.create(".slogan .sub-copy", { type: "chars", tag: "span" });
+      
       gsap.from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 });
       gsap.from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05, delay: 0.5 });
 
