@@ -118,13 +118,48 @@
       SplitText.create(".slogan .sub-copy", { type: "chars", tag: "span" });
       gsap.from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 });
       gsap.from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05, delay: 0.5 });
+
+      const videos = document.querySelectorAll(".main-visual video");
+      console.log(videos);
+      function playVideo(index) {
+        videos.forEach((video) => {
+          video.pause();
+          video.currentTime = 0;
+        });
+        videos[index].play();
+      }
       new Swiper(".main-visual", {
-        effect: "fade",
-        fadeEffect: {
-          crossFade: true,
-        },
+        // effect: "fade",
+        // fadeEffect: {
+        //   crossFade: true,
+        // },
         autoplay: {
           delay: 5000,
+        },
+        loop: true,
+        //swiper event처리
+        on: {
+          init: (swiper) => {
+            console.log("나는 시작하자 마자 실행되는 스와이퍼 이벤트 입니다.");
+            // videos[0].pause();
+            // videos[1].pause();
+            // videos[0].currentTime = 0;
+            // videos[1].currentTime = 0;
+            // videos[swiper.realIndex].play();
+            playVideo(swiper.realIndex);
+          },
+          // slideChange: () => {
+          //   console.log("나는 스와이퍼가 바뀔때 마다 실행되는 스와이퍼 이벤트 입니다.");
+          // },
+          realIndexChange: (swiper) => {
+            //console.log("나는 스와이퍼가 바뀔때 마다 실행되는 스와이퍼 이벤트 입니다.");
+            // videos[0].pause();
+            // videos[1].pause();
+            // videos[0].currentTime = 0;
+            // videos[1].currentTime = 0;
+            // videos[swiper.realIndex].play();
+            playVideo(swiper.realIndex);
+          },
         },
       });
     </script>
