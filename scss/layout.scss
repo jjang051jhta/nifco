@@ -166,15 +166,39 @@ body {
       text-transform: uppercase;
       background-color: rgba(255, 255, 255, 0.1);
       position: relative;
+      overflow: hidden;
+      &:hover {
+        .icon:before {
+          transform: scale(20);
+        }
+      }
       .txt {
         display: flex;
         justify-content: center;
         flex-grow: 1;
         font-weight: 700;
+        position: relative;
+        z-index: 2;
       }
-      .material-symbols-outlined {
-        border-radius: 100px;
-        background-color: $main-color;
+      .icon {
+        position: relative;
+        display: flex;
+        &:before {
+          transition: all 0.5s ease;
+          content: "";
+          display: block;
+          border-radius: 100px;
+          background-color: $main-color;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          left: 0;
+          top: 0;
+        }
+        .material-symbols-outlined {
+          position: relative;
+          z-index: 2;
+        }
         padding: 10px;
       }
     }

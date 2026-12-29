@@ -163,16 +163,40 @@ body {
   text-transform: uppercase;
   background-color: rgba(255, 255, 255, 0.1);
   position: relative;
+  overflow: hidden;
+}
+.section .title-box .btn-more:hover .icon:before {
+  transform: scale(20);
 }
 .section .title-box .btn-more .txt {
   display: flex;
   justify-content: center;
   flex-grow: 1;
   font-weight: 700;
+  position: relative;
+  z-index: 2;
 }
-.section .title-box .btn-more .material-symbols-outlined {
+.section .title-box .btn-more .icon {
+  position: relative;
+  display: flex;
+}
+.section .title-box .btn-more .icon:before {
+  transition: all 0.5s ease;
+  content: "";
+  display: block;
   border-radius: 100px;
   background-color: #ee7500;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.section .title-box .btn-more .icon .material-symbols-outlined {
+  position: relative;
+  z-index: 2;
+}
+.section .title-box .btn-more .icon {
   padding: 10px;
 }
 .section .title-box .category {
