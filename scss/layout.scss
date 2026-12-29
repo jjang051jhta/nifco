@@ -3,7 +3,9 @@
 
 body {
   font-family: "Pretendard", sans-serif;
-  overflow-x: hidden;
+  //overflow: hidden;
+  width: 100%;
+  height: 100%;
 }
 // header > btn-all > span
 .header {
@@ -92,6 +94,17 @@ body {
     }
   }
 }
+.full-page {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  .swiper-wrapper {
+    height: 100%;
+  }
+  .swiper-slide {
+    height: 100%;
+  }
+}
 .main-visual {
   position: relative;
   video {
@@ -149,6 +162,10 @@ body {
       font-size: clamp(24px, 10vw, 64px);
       font-weight: 700;
       margin: 15px 0;
+      overflow: hidden;
+      span {
+        display: inline-block;
+      }
     }
     .sub-txt {
       font-size: 20px;

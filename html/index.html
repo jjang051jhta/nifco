@@ -98,45 +98,53 @@
         <span></span>
       </button>
     </header>
-    <div class="main-visual">
-      <div class="slogan">
-        <p class="main-copy">Wowing the world</p>
-        <p class="sub-copy">최고의 기술로 세계를 향하여</p>
-      </div>
-      <ul class="swiper-wrapper">
-        <li class="swiper-slide">
-          <video src="../images/main/video01.mp4" muted loop playsinline></video>
-        </li>
-        <li class="swiper-slide">
-          <video src="../images/main/video02.mp4" muted loop playsinline></video>
-        </li>
-      </ul>
-      <div class="pagination">
-        <span class="bar"></span>
-      </div>
+    <div class="full-page">
+      <main class="swiper-wrapper">
+        <div class="main-visual swiper-slide">
+          <div class="slogan">
+            <p class="main-copy">Wowing the world</p>
+            <p class="sub-copy">최고의 기술로 세계를 향하여</p>
+          </div>
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <video src="../images/main/video01.mp4" muted loop playsinline></video>
+            </li>
+            <li class="swiper-slide">
+              <video src="../images/main/video02.mp4" muted loop playsinline></video>
+            </li>
+          </ul>
+          <div class="pagination">
+            <span class="bar"></span>
+          </div>
+        </div>
+        <section class="section company-info swiper-slide">
+          <div class="title-box">
+            <h2 class="category">Company info</h2>
+            <p class="main-txt">Nifco makes ideas a reality</p>
+            <p class="sub-txt">정밀한 플라스틱 솔루션으로 더 가볍고, <br class="pc-br" />더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
+            <a href="" class="btn-more">
+              <span class="txt">Discover more</span>
+              <span class="icon"><span class="material-symbols-outlined"> arrow_forward </span> </span>
+            </a>
+          </div>
+        </section>
+      </main>
     </div>
-    <section class="section company-info">
-      <div class="title-box">
-        <h2 class="category">Company info</h2>
-        <p class="main-txt">Nifco makes ideas a reality</p>
-        <p class="sub-txt">정밀한 플라스틱 솔루션으로 더 가볍고, <br class="pc-br" />더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
-        <a href="" class="btn-more">
-          <span class="txt">Discover more</span>
-          <span class="icon"><span class="material-symbols-outlined"> arrow_forward </span> </span>
-        </a>
-      </div>
-    </section>
     <script>
       const bar = document.querySelector(".main-visual .pagination .bar");
 
       gsap.registerPlugin(SplitText);
       SplitText.create(".slogan .main-copy", { type: "chars", tag: "span" });
       SplitText.create(".slogan .sub-copy", { type: "chars", tag: "span" });
+      SplitText.create(".company-info .main-txt", { type: "chars", tag: "span" });
 
       const sloganTL = gsap.timeline({ paused: true });
       sloganTL
         .from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 })
         .from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 }, "-=1");
+
+      const companyInfoTL = gsap.timeline({});
+      companyInfoTL.from(".company-info .main-txt span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 });
 
       const videos = document.querySelectorAll(".main-visual video");
       console.log(videos);
@@ -181,6 +189,16 @@
             //bar.style.transform = `scaleX(${progress})`;
             bar.style.transform = `scaleX(${1 - percentage})`;
           },
+        },
+      });
+
+      new Swiper(".full-page", {
+        direction: "vertical",
+        slidesPerView: 1,
+        speed: 1500,
+        mousewheel: {
+          enabled: true,
+          forceToAxis: true,
         },
       });
     </script>
