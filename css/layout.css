@@ -134,6 +134,62 @@ body {
   transform-origin: left;
 }
 
+.section {
+  height: 100vh;
+  background-color: #333;
+}
+.section .title-box {
+  text-align: center;
+  color: #fff;
+}
+.section .title-box .main-txt {
+  font-size: clamp(24px, 10vw, 64px);
+  font-weight: 700;
+  margin: 15px 0;
+}
+.section .title-box .sub-txt {
+  font-size: 20px;
+  font-weight: 700;
+}
+.section .title-box .btn-more {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0 10px;
+  align-items: center;
+  width: 250px;
+  height: 60px;
+  margin-top: 50px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  background-color: rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+.section .title-box .btn-more .txt {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+  font-weight: 700;
+}
+.section .title-box .btn-more .material-symbols-outlined {
+  border-radius: 100px;
+  background-color: #ee7500;
+  padding: 10px;
+}
+.section .title-box .category {
+  color: #ee7500;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.company-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("../images/main/main_company_bg.jpg");
+  background-size: cover;
+}
+
 @media (max-width: 1200px) {
   .header {
     z-index: 2;
