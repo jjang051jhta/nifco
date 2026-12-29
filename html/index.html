@@ -111,14 +111,21 @@
           <video src="../images/main/video02.mp4" muted loop playsinline></video>
         </li>
       </ul>
+      <div class="pagination">
+        <span class="bar"></span>
+      </div>
     </div>
     <script>
+      const bar = document.querySelector(".main-visual .pagination .bar");
+
       gsap.registerPlugin(SplitText);
       SplitText.create(".slogan .main-copy", { type: "chars", tag: "span" });
       SplitText.create(".slogan .sub-copy", { type: "chars", tag: "span" });
-      
-      gsap.from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 });
-      gsap.from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05, delay: 0.5 });
+
+      const sloganTL = gsap.timeline({ paused: true });
+      sloganTL
+        .from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 })
+        .from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 }, "-=1");
 
       const videos = document.querySelectorAll(".main-visual video");
       console.log(videos);
@@ -137,30 +144,31 @@
         },
         autoplay: {
           delay: 5000,
+          waitForTransition: true,
         },
+        // pagination: {
+        //   el: ".main-visual .pagination",
+        //   type: "progressbar",
+        // },
         loop: true,
         //swiper event처리
         on: {
           init: (swiper) => {
             console.log("나는 시작하자 마자 실행되는 스와이퍼 이벤트 입니다.");
-            // videos[0].pause();
-            // videos[1].pause();
-            // videos[0].currentTime = 0;
-            // videos[1].currentTime = 0;
-            // videos[swiper.realIndex].play();
             playVideo(swiper.realIndex);
+            sloganTL.play();
           },
-          // slideChange: () => {
-          //   console.log("나는 스와이퍼가 바뀔때 마다 실행되는 스와이퍼 이벤트 입니다.");
-          // },
           realIndexChange: (swiper) => {
-            //console.log("나는 스와이퍼가 바뀔때 마다 실행되는 스와이퍼 이벤트 입니다.");
-            // videos[0].pause();
-            // videos[1].pause();
-            // videos[0].currentTime = 0;
-            // videos[1].currentTime = 0;
-            // videos[swiper.realIndex].play();
             playVideo(swiper.realIndex);
+            sloganTL.restart();
+          },
+          autoplayTimeLeft: (swiper, timeLeft, percentage) => {
+            //console.log("남은 시간 : ", timeLeft, "===", "percent : ", percentage);
+            //보간법 interpolation
+
+            //const progress = Math.min((7000 - timeLeft) / 5000, 1);
+            //bar.style.transform = `scaleX(${progress})`;
+            bar.style.transform = `scaleX(${1 - percentage})`;
           },
         },
       });

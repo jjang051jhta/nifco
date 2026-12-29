@@ -52,9 +52,18 @@
       // gsap.to(".green", { x: 300, backgroundColor: "#ffcc66", duration: 0.8, delay: 1.3 });
       // gsap.to(".blue", { y: 300 ,duration:1,delay:2.1});
       //prettier-ignore
-      myMovieTL.to(".red", { x: 800,duration:1 })
-               .to(".green", { x: 300, backgroundColor: "#ffcc66",duration:1.5 },"-=0.5")
-               .to(".blue", { y: 300 },"+=1")
+      // myMovieTL.to(".red", { x: 800,duration:1 })
+      //          .addLabel("intro")
+      //          .to(".green", { x: 300, backgroundColor: "#ffcc66",duration:1.5 },"-=0.5")
+      //          .addLabel("middle")
+      //          .to(".blue", { y: 300 },"intro")
+      //          .from(word.chars, { y: 100, ease: "power3.out", duration: 1, stagger: 0.05 },"-=0.5");
+
+      // "< 는 시작 시간 기준"
+      // "> 는 종료 시간 기준"
+      myMovieTL.to(".red", { x: 800,duration:1,delay:3 })
+               .to(".green", { x: 300, backgroundColor: "#ffcc66",duration:1.5 },"<")
+               .to(".blue", { y: 300 },"<")
                .from(word.chars, { y: 100, ease: "power3.out", duration: 1, stagger: 0.05 },"-=0.5");
     </script>
   </body>
