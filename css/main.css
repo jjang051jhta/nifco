@@ -157,6 +157,49 @@
   left: 0;
   top: 0;
 }
+.company-info .title-box {
+  margin-bottom: 80px;
+}
+.company-info .contents-box {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  width: 100%;
+}
+.company-info .contents-box .item {
+  flex-basis: 33.33%;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ee7500;
+  min-height: 250px;
+}
+.company-info .contents-box .item:first-child {
+  border-left: none;
+}
+.company-info .contents-box .item .title {
+  color: #fff;
+}
+.company-info .contents-box .item .title h3 {
+  font-size: 24px;
+  font-weight: 700;
+  font-size: clamp(18px, 5vw, 24px);
+}
+.company-info .contents-box .item .title p {
+  opacity: 0.5;
+}
+.company-info .contents-box .item .number-box {
+  position: absolute;
+  right: 20px;
+  bottom: 0px;
+}
+.company-info .contents-box .item .number-box .number {
+  font-size: clamp(24px, 5vw, 64px);
+  font-weight: 700;
+}
 
 @media (max-width: 1200px) {
   .header {
@@ -256,5 +299,27 @@
   }
   .header .gnb {
     padding-top: 60px;
+  }
+  .company-info .parallax-bg {
+    background-position: center;
+  }
+  .company-info .title-box {
+    margin-bottom: 150px;
+  }
+  .company-info .title-box .main-txt {
+    font-size: clamp(20px, 10vw, 36px);
+  }
+  .company-info .contents-box {
+    flex-direction: column;
+  }
+  .company-info .contents-box .item {
+    flex-basis: 100%;
+    min-height: 100px;
+  }
+  .company-info .contents-box .item .title h3 {
+    font-size: 18px;
+  }
+  .company-info .contents-box .item .title p {
+    font-size: 12px;
   }
 }

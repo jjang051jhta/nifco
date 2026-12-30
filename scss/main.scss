@@ -155,6 +155,51 @@
     left: 0;
     top: 0;
   }
+  .title-box {
+    margin-bottom: 80px;
+  }
+  .contents-box {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    width: 100%;
+
+    .item {
+      flex-basis: 33.33%;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      padding: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: $main-color;
+      min-height: 250px;
+      &:first-child {
+        border-left: none;
+      }
+      .title {
+        color: #fff;
+        h3 {
+          font-size: 24px;
+          font-weight: 700;
+          font-size: clamp(18px, 5vw, 24px);
+        }
+        p {
+          opacity: 0.5;
+        }
+      }
+      .number-box {
+        position: absolute;
+        right: 20px;
+        bottom: 0px;
+
+        .number {
+          font-size: clamp(24px, 5vw, 64px);
+          font-weight: 700;
+        }
+      }
+    }
+  }
 }
 
 //1200보다 작아지면
@@ -260,6 +305,32 @@
     }
     .gnb {
       padding-top: 60px;
+    }
+  }
+  .company-info {
+    .parallax-bg {
+      background-position: center;
+    }
+    .title-box {
+      margin-bottom: 150px;
+      .main-txt {
+        font-size: clamp(20px, 10vw, 36px);
+      }
+    }
+    .contents-box {
+      flex-direction: column;
+      .item {
+        flex-basis: 100%;
+        min-height: 100px;
+        .title {
+          h3 {
+            font-size: 18px;
+          }
+          p {
+            font-size: 12px;
+          }
+        }
+      }
     }
   }
 }
