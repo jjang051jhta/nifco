@@ -137,7 +137,10 @@
                 <h3>창립연도</h3>
                 <p>니프코, 지금 이 순간의 이야기</p>
               </div>
-              <div class="number-box"><span class="number">1985</span><span class="unit">년</span></div>
+              <div class="number-box">
+                <span class="number number01">1985</span>
+                <span class="unit">년</span>
+              </div>
             </div>
             <div class="item">
               <div class="title">
@@ -251,6 +254,31 @@
           },
         },
       });
+      //숫자 롤링
+      const number01 = document.querySelector(".number01");
+      //1985
+      const digits = number01.textContent.trim().split(""); //"19851"
+      //trim() 글자 양끝에 공백을 제거해 준다.
+      //split("구분자")은 괄호안에 구분자를 통해서 글자를 찢어서 배열로 반환한다.
+      //만약 아무것도 쓰지 않으면 그냥 글자를 하나씩 찢어준다.
+      //console.log(Number(digits) + 1); //만약 숫자로 바꿀거면 Number()라는 함수를 쓰면 된다.
+      console.log(digits);
+      number01.innerHTML = "";
+      digits.forEach((digit, index) => {
+        const digitBox = document.createElement("span");
+        digitBox.classList.add("digit");
+        const digitList = document.createElement("span");
+        digitList.classList.add("digit-list");
+        const target = 20 + Number(digit); // "1"
+        for (let i = 0; i <= target; i++) {
+          digitList.innerHTML += `<span class="digit-item">${i % 10}</span>`;
+        }
+        digitBox.appendChild(digitList);
+        number01.appendChild(digitBox);
+        gsap.to(digitList, { y: `-${target}em`, duration: 2, delay: index * 0.2, ease: "power4.out" });
+      });
+
+      //로그인
     </script>
   </body>
 </html>

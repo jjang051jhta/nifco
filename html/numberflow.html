@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Number Flow</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #111;
+        color: #fff;
+        font-family: Arial, sans-serif;
+      }
+
+      number-flow {
+        font-size: 150px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+
+  <body>
+    <number-flow></number-flow>
+
+    <script type="module">
+      import "https://esm.sh/number-flow";
+
+      const number = document.querySelector("number-flow");
+
+      number.format = {
+        useGrouping: false,
+        minimumIntegerDigits: 4,
+      };
+
+      number.spinTiming = {
+        duration: 2000,
+        easing: "ease-out",
+      };
+
+      number.update(0);
+
+      setTimeout(() => {
+        number.update(1985);
+      }, 1000);
+    </script>
+  </body>
+</html>

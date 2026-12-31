@@ -196,6 +196,22 @@
         .number {
           font-size: clamp(24px, 5vw, 64px);
           font-weight: 700;
+          display: inline-flex;
+          line-height: 1;
+          .digit {
+            display: block;
+            height: 1em;
+            overflow: hidden;
+            .digit-list {
+              display: flex;
+              flex-direction: column;
+              .digit-item {
+                display: block;
+                height: 1em;
+                text-align: center;
+              }
+            }
+          }
         }
       }
     }
