@@ -252,6 +252,11 @@
               companyInfoTL.restart();
             }
           },
+          slideChangeTransitionEnd: (swiper) => {
+            if (swiper.realIndex === 1) {
+              digitTL.restart();
+            }
+          },
         },
       });
       //숫자 롤링
@@ -264,6 +269,7 @@
       //console.log(Number(digits) + 1); //만약 숫자로 바꿀거면 Number()라는 함수를 쓰면 된다.
       console.log(digits);
       number01.innerHTML = "";
+      const digitTL = gsap.timeline({ paused: true });
       digits.forEach((digit, index) => {
         const digitBox = document.createElement("span");
         digitBox.classList.add("digit");
@@ -275,7 +281,8 @@
         }
         digitBox.appendChild(digitList);
         number01.appendChild(digitBox);
-        gsap.to(digitList, { y: `-${target}em`, duration: 2, delay: index * 0.2, ease: "power4.out" });
+
+        digitTL.to(digitList, { y: `-${target}em`, duration: 2, ease: "power4.out" }, index * 0.2);
       });
 
       //로그인
