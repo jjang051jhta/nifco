@@ -200,7 +200,7 @@
           line-height: 1;
           .digit {
             display: block;
-            height: 1em;
+            height: 1em; //1em은 부모 글자크기의 100%
             overflow: hidden;
             .digit-list {
               display: flex;

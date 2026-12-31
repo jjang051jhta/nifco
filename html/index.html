@@ -147,14 +147,14 @@
                 <h3>매출액</h3>
                 <p>2025년 연결매출 기준</p>
               </div>
-              <div class="number-box"><span class="number">9255</span><span class="unit">억원</span></div>
+              <div class="number-box"><span class="number number02">9255</span><span class="unit">억원</span></div>
             </div>
             <div class="item">
               <div class="title">
                 <h3>종사자수</h3>
                 <p>2025년 기준 (해외자회사포함)</p>
               </div>
-              <div class="number-box"><span class="number">4407</span><span class="unit">명</span></div>
+              <div class="number-box"><span class="number number03">4407</span><span class="unit">명</span></div>
             </div>
           </div>
         </section>
@@ -255,34 +255,40 @@
           slideChangeTransitionEnd: (swiper) => {
             if (swiper.realIndex === 1) {
               digitTL.restart();
+              //digitTL02.restart();
+              //digitTL03.restart();
             }
           },
         },
       });
       //숫자 롤링
-      const number01 = document.querySelector(".number01");
+      const numbers = document.querySelectorAll(".number");
       //1985
-      const digits = number01.textContent.trim().split(""); //"19851"
+      //const digits = number01.textContent.trim().split(""); //"[1,9,8,5]"
       //trim() 글자 양끝에 공백을 제거해 준다.
       //split("구분자")은 괄호안에 구분자를 통해서 글자를 찢어서 배열로 반환한다.
       //만약 아무것도 쓰지 않으면 그냥 글자를 하나씩 찢어준다.
       //console.log(Number(digits) + 1); //만약 숫자로 바꿀거면 Number()라는 함수를 쓰면 된다.
-      console.log(digits);
-      number01.innerHTML = "";
-      const digitTL = gsap.timeline({ paused: true });
-      digits.forEach((digit, index) => {
-        const digitBox = document.createElement("span");
-        digitBox.classList.add("digit");
-        const digitList = document.createElement("span");
-        digitList.classList.add("digit-list");
-        const target = 20 + Number(digit); // "1"
-        for (let i = 0; i <= target; i++) {
-          digitList.innerHTML += `<span class="digit-item">${i % 10}</span>`;
-        }
-        digitBox.appendChild(digitList);
-        number01.appendChild(digitBox);
 
-        digitTL.to(digitList, { y: `-${target}em`, duration: 2, ease: "power4.out" }, index * 0.2);
+      //number01.innerHTML = ""; //<span class="number"></span>
+      const digitTL = gsap.timeline({ paused: true });
+      numbers.forEach((number) => {
+        const digits = number.textContent.trim().split("");
+        number.innerHTML = "";
+        digits.forEach((digit, index) => {
+          const digitBox = document.createElement("span");
+          digitBox.classList.add("digit"); //<span class="number"><span class="digit"></span></span>
+          const digitList = document.createElement("span");
+          digitList.classList.add("digit-list"); //<span class="number"><span class="digit"><span class="digit-list"></span></span></span>
+          const target = 20 + Number(digit); // 1+20 / 9+20 / 8+20 / 5+20
+          for (let i = 0; i <= target; i++) {
+            digitList.innerHTML += `<span class="digit-item">${i % 10}</span>`;
+          }
+          digitBox.appendChild(digitList);
+          number.appendChild(digitBox);
+
+          digitTL.to(digitList, { y: `-${target}em`, duration: 2, ease: "power4.out" }, index * 0.1);
+        });
       });
 
       //로그인
